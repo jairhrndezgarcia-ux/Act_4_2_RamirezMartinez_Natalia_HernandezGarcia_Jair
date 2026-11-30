@@ -56,22 +56,8 @@ npm run preview    # sirve la versión de producción para revisarla
 | [Vitest](https://vitest.dev) + [Testing Library](https://testing-library.com) | 5 / 16 | Pruebas de componentes |
 | [Oxlint](https://oxc.rs) | 1 | Revisión de código |
 
-### Sobre el uso de React en lugar de Vue.js
-
-La consigna sugiere Vue.js y Web Components. Elegimos **React** porque <!-- TODO equipo: escribir el motivo real
-(p. ej. experiencia previa del equipo, autorización del profesor, etc.) -->. Los principios que pide la
-actividad se cumplen de la misma forma:
-
-| Lo que pide la consigna | Cómo lo resolvemos en React |
-|---|---|
-| Componente modular y reutilizable | Un componente por archivo en `src/components`, sin depender de una página concreta |
-| Encapsulación de estilo | Las clases de Tailwind viven dentro del propio componente; no hay CSS global por componente |
-| Encapsulación de lógica | Cada componente maneja su propio estado (`useState`) y efectos (`useEffect`, `useClicFuera`) |
-| Manejo de **props** | Los datos entran por props (documentadas con JSDoc) |
-| Manejo de **eventos** | Los componentes avisan al padre con funciones `on…` (`onCambiar`, `onEntregar`, `onSeleccionar`, `onVerTodo`) |
-| Pruebas con Jest / Vue Test Utils | Vitest (API compatible con Jest) + React Testing Library |
-
----
+### Sobre el uso de React 
+Elegimos **React** Unicamente por recomendacion de uso y para experimentar por primera vez.
 
 ## Cumplimiento de la consigna
 

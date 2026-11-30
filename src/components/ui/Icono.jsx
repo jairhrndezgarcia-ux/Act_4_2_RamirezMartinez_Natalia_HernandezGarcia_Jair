@@ -1,7 +1,13 @@
-const claro = import.meta.glob('../assets/icons/claro/*.svg', { eager: true, import: 'default' });
-const oscuro = import.meta.glob('../assets/icons/oscuro/*.svg', { eager: true, import: 'default' });
+// Rutas relativas a ESTE archivo (src/components/ui/). Si el archivo se mueve de carpeta,
+// hay que actualizar estas tres rutas: si no, ningún ícono aparece.
+const claro = import.meta.glob('../../assets/icons/claro/*.svg', { eager: true, import: 'default' });
+const oscuro = import.meta.glob('../../assets/icons/oscuro/*.svg', { eager: true, import: 'default' });
 
-const ruta = (mapa, nombre, tema) => mapa[`../assets/icons/${tema}/${nombre}.svg`];
+const ruta = (mapa, nombre, tema) => mapa[`../../assets/icons/${tema}/${nombre}.svg`];
+
+/** Nombres de todos los íconos disponibles (sin extensión). Útil para pruebas y depuración. */
+// eslint-disable-next-line react/only-export-components
+export const iconosDisponibles = Object.keys(claro).map((p) => p.split('/').pop().replace('.svg', ''));
 
 /**
  * Ícono del sistema de diseño con su variante para tema claro y oscuro.
@@ -19,6 +25,7 @@ export function Icono({ nombre, className = 'size-6', alt = '', respaldo }) {
   if (respaldo && !ruta(claro, nombre, 'claro')) nombre = respaldo;
   const srcClaro = ruta(claro, nombre, 'claro');
   const srcOscuro = ruta(oscuro, nombre, 'oscuro') ?? srcClaro;
+  if (!srcClaro && import.meta.env.DEV) console.warn(`Icono: no existe "${nombre}" en src/assets/icons/claro/`);
 
   return (
     <span className={`relative inline-block shrink-0 ${className}`}>

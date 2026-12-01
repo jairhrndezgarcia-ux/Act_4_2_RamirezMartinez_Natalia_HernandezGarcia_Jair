@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router';
+import { useRutaEnlace } from '../../hooks/useSesion';
 import { BotonTema } from '../ui/BotonTema';
 import { Icono } from '../ui/Icono';
 import { MenuMovil } from './MenuMovil';
@@ -16,6 +17,7 @@ import { PanelNotificaciones } from './PanelNotificaciones';
  * @param {Array} props.notificaciones - Notificaciones para el panel de la campana.
  */
 export function Navbar({ enlaces, notificaciones }) {
+  const rutaDe = useRutaEnlace();
   return (
     <header className="sticky top-0 z-40 bg-blanco-fondo pt-3.25 dark:bg-negro-fondo">
       {/* Móvil */}
@@ -34,7 +36,7 @@ export function Navbar({ enlaces, notificaciones }) {
             {enlaces.map((enlace) => (
               <NavLink
                 key={enlace.id}
-                to={enlace.ruta}
+                to={rutaDe(enlace)}
                 end={enlace.ruta === '/'}
                 className="flex h-12 items-center pr-5.5 pl-3.5 text-sm whitespace-nowrap text-negro-primario hover:bg-gris-claro aria-[current=page]:font-bold dark:text-blanco-primario dark:hover:bg-gris-oscuro"
               >

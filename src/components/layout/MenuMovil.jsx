@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { NavLink } from 'react-router';
+import { useRutaEnlace } from '../../hooks/useSesion';
 import { useClicFuera } from '../../hooks/useClicFuera';
 import { Icono } from '../ui/Icono';
 
@@ -11,6 +12,7 @@ import { Icono } from '../ui/Icono';
  * @param {{ id: string, etiqueta: string, ruta: string }[]} props.enlaces
  */
 export function MenuMovil({ enlaces }) {
+  const rutaDe = useRutaEnlace();
   const [abierto, setAbierto] = useState(false);
   const ref = useRef(null);
   const cerrar = useCallback(() => setAbierto(false), []);
@@ -38,7 +40,7 @@ export function MenuMovil({ enlaces }) {
           {enlaces.map((enlace) => (
             <NavLink
               key={enlace.id}
-              to={enlace.ruta}
+              to={rutaDe(enlace)}
               end={enlace.ruta === '/'}
               onClick={cerrar}
               className="flex h-8 w-full items-center justify-end bg-blanco-fondo pr-5.5 pl-3.5 text-sm text-negro-primario hover:bg-gris-claro aria-[current=page]:font-bold dark:bg-negro-fondo dark:text-blanco-primario dark:hover:bg-gris-oscuro"

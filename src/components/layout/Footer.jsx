@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { useRutaEnlace } from '../../hooks/useSesion';
 import { Icono } from '../ui/Icono';
 import { RedesSociales } from './RedesSociales';
 
@@ -12,6 +13,7 @@ import { RedesSociales } from './RedesSociales';
  * @param {string[]} props.contacto - Líneas de dirección y contacto.
  */
 export function Footer({ enlaces, contacto }) {
+  const rutaDe = useRutaEnlace();
   return (
     <footer className="bg-gris-claro pt-2.5 dark:bg-gris-oscuro">
       <div className="flex flex-wrap items-end justify-between gap-y-7.5 bg-blanco-fondo px-5.25 py-8 dark:bg-negro-fondo">
@@ -19,7 +21,7 @@ export function Footer({ enlaces, contacto }) {
           {enlaces.map((enlace) => (
             <Link
               key={enlace.id}
-              to={enlace.ruta}
+              to={rutaDe(enlace)}
               className="flex h-11 w-full items-center gap-1.5 pr-5.5 pl-3.5 text-sm whitespace-nowrap text-negro-primario hover:bg-gris-claro dark:text-blanco-primario dark:hover:bg-gris-oscuro"
             >
               <Icono nombre={enlace.icono} />

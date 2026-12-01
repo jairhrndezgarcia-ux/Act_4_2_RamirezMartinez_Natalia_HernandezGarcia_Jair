@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { CampoContrasena, CampoTexto } from '../../components/ui/CampoTexto';
 import { Icono } from '../../components/ui/Icono';
 import { SelectorOpciones } from '../../components/ui/SelectorOpciones';
+import { iniciarSesion } from '../../hooks/useSesion';
 
 const semestres = ['2026-B', '2026-A', '2025-B', '2025-A'];
 
@@ -25,7 +26,10 @@ export function Login() {
     if (!/^\d{6,}$/.test(clave.trim())) nuevos.clave = 'Escribe tu clave única (solo números).';
     if (!contrasena) nuevos.contrasena = 'Escribe tu contraseña.';
     setErrores(nuevos);
-    if (Object.keys(nuevos).length === 0) navegar('/info-academica');
+    if (Object.keys(nuevos).length === 0) {
+      iniciarSesion();
+      navegar('/info-academica');
+    }
   };
 
   return (

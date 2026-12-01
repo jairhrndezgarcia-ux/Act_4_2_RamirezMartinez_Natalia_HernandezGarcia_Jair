@@ -5,7 +5,9 @@ import { BotonTema } from '../components/ui/BotonTema';
 import { MenuMovil } from '../components/layout/MenuMovil';
 import { PanelNotificaciones } from '../components/layout/PanelNotificaciones';
 import { PestanasAcademicas } from '../components/compartidos/PestanasAcademicas';
-import { enlacesPrincipales } from '../data/navegacion';
+import { Footer } from '../components/layout/Footer';
+import { iniciarSesion } from '../hooks/useSesion';
+import { enlacesPie, enlacesPrincipales } from '../data/navegacion';
 import { notificaciones } from '../data/notificaciones';
 import { seccionesAcademicas } from '../data/alumno';
 import { renderConRouter } from './utils';
@@ -54,5 +56,18 @@ describe('PestanasAcademicas', () => {
     renderConRouter(<PestanasAcademicas secciones={seccionesAcademicas} />, { ruta: '/calificaciones' });
     expect(screen.getByRole('link', { name: 'Calificaciones' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('link', { name: 'Cursos' })).not.toHaveAttribute('aria-current');
+  });
+});
+
+describe('Enlace a Información Académica', () => {
+  it('lleva al Login si todavía no hay sesión', () => {
+    renderConRouter(<Footer enlaces={enlacesPie} contacto={[]} />);
+    expect(screen.getByRole('link', { name: /Información Académica/ })).toHaveAttribute('href', '/login');
+  });
+
+  it('después de iniciar sesión apunta a /info-academica', () => {
+    iniciarSesion();
+    renderConRouter(<Footer enlaces={enlacesPie} contacto={[]} />);
+    expect(screen.getByRole('link', { name: /Información Académica/ })).toHaveAttribute('href', '/info-academica');
   });
 });
